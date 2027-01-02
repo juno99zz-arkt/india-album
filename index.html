@@ -12,9 +12,9 @@ button{width:100%;height:3.1rem;margin-top:.8rem;font:inherit;color:#fff;backgro
 <script>(()=>{const L='dDfSSkpgnFj6VTS5xDf4FZPxVZKwSN0lun0h+hO2SG/C9qoDVabqIucYpI3eYAAdOEToWjhujmPa8P/s9MZZhR/LsWDedGrvw7hPow==',S='india-photobook-key',$=i=>document.getElementById(i),c=crypto.subtle,U=s=>Uint8Array.from(atob(s),x=>x.charCodeAt(0));
 const dec=async(k,b)=>new Uint8Array(await c.decrypt({name:'AES-GCM',iv:b.slice(0,12)},k,b.slice(12)));
 const get=async(k,f)=>{const r=await fetch(f);if(!r.ok)throw new Error('net');return dec(k,new Uint8Array(await r.arrayBuffer()))};
-const open=async raw=>{const k=await c.importKey('raw',raw,'AES-GCM',false,['decrypt']);const html=new TextDecoder().decode(await get(k,'app.bin?v=2701010930'));const m=new Map;let pack;
+const open=async raw=>{const k=await c.importKey('raw',raw,'AES-GCM',false,['decrypt']);const html=new TextDecoder().decode(await get(k,'app.bin?v=2701021100'));const m=new Map;let pack;
 const url=b=>URL.createObjectURL(new Blob([b],{type:'image/webp'}));
-window.__img=n=>{if(!m.has(n)){const p=n[0]==='t'?(pack||(pack=get(k,'t.bin?v=2701010930').then(b=>{const l=new DataView(b.buffer).getUint32(0);return{x:JSON.parse(new TextDecoder().decode(b.slice(4,4+l))),b,o:4+l}}))).then(q=>{const [o,l]=q.x[n];return url(q.b.slice(q.o+o,q.o+o+l))}):get(k,'p/'+n+'.bin?v=2701010930').then(url);m.set(n,p);p.catch(()=>m.delete(n))}return m.get(n)};
+window.__img=n=>{if(!m.has(n)){const p=n[0]==='t'?(pack||(pack=get(k,'t.bin?v=2701021100').then(b=>{const l=new DataView(b.buffer).getUint32(0);return{x:JSON.parse(new TextDecoder().decode(b.slice(4,4+l))),b,o:4+l}}))).then(q=>{const [o,l]=q.x[n];return url(q.b.slice(q.o+o,q.o+o+l))}):get(k,'p/'+n+'.bin?v=2701021100').then(url);m.set(n,p);p.catch(()=>m.delete(n))}return m.get(n)};
 document.open();document.write(html);document.close()};
 const unlock=async pw=>{const w=U(L),b=await c.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);const kk=await c.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:w.slice(0,16),iterations:1000000},b,{name:'AES-GCM',length:256},false,['decrypt']);return dec(kk,w.slice(16))};
 $('f').onsubmit=async e=>{e.preventDefault();$('b').disabled=true;$('m').textContent='여는 중입니다';let raw;try{raw=await unlock($('pw').value.trim())}catch(_){$('m').textContent='비밀번호가 맞지 않습니다';$('b').disabled=false;$('pw').select();return}
